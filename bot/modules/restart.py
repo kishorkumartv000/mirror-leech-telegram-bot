@@ -15,7 +15,6 @@ from ..helper.ext_utils.files_utils import clean_all
 from ..helper.telegram_helper.button_build import ButtonMaker
 from ..core.mltb_client import TgClient
 from ..core.config_manager import Config
-from ..core.jdownloader_booter import jdownloader
 from ..core.torrent_manager import TorrentManager
 
 
@@ -95,8 +94,6 @@ async def confirm_restart(_, query):
             scheduler.shutdown(wait=False)
         if qb := intervals["qb"]:
             qb.cancel()
-        if jd := intervals["jd"]:
-            jd.cancel()
         if nzb := intervals["nzb"]:
             nzb.cancel()
         if st := intervals["status"]:
@@ -112,22 +109,11 @@ async def confirm_restart(_, query):
                 sabnzbd_client.delete_history("all", delete_files=True),
             )
             await sabnzbd_client.close()
-        if jdownloader.is_connected:
-            await gather(
-                jdownloader.device.downloadcontroller.stop_downloads(),
-                jdownloader.device.linkgrabber.clear_list(),
-                jdownloader.device.downloads.cleanup(
-                    "DELETE_ALL",
-                    "REMOVE_LINKS_AND_DELETE_FILES",
-                    "ALL",
-                ),
-            )
-            await jdownloader.close()
         proc1 = await create_subprocess_exec(
             "pkill",
             "-9",
             "-f",
-            "gunicorn|aria2c|qbittorrent-nox|ffmpeg|rclone|java|sabnzbdplus|7z|split",
+            "gunicorn|aria2c|qbittorrent-nox|ffmpeg|rclone|sabnzbdplus|7z|split",
         )
         proc2 = await create_subprocess_exec("python3", "update.py")
         await gather(proc1.wait(), proc2.wait())
