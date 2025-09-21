@@ -12,16 +12,12 @@ from ..helper.ext_utils.bot_utils import (
 from ..helper.ext_utils.exceptions import DirectDownloadLinkException
 from ..helper.ext_utils.links_utils import (
     is_url,
-    is_magnet,
     is_gdrive_link,
     is_rclone_path,
     is_telegram_link,
     is_gdrive_id,
 )
 from ..helper.listeners.task_listener import TaskListener
-from ..helper.mirror_leech_utils.download_utils.aria2_download import (
-    add_aria2_download,
-)
 from ..helper.mirror_leech_utils.download_utils.direct_downloader import (
     add_direct_download,
 )
@@ -29,9 +25,6 @@ from ..helper.mirror_leech_utils.download_utils.direct_link_generator import (
     direct_link_generator,
 )
 from ..helper.mirror_leech_utils.download_utils.gd_download import add_gd_download
-from ..helper.mirror_leech_utils.download_utils.jd_download import add_jd_download
-from ..helper.mirror_leech_utils.download_utils.qbit_download import add_qb_torrent
-from ..helper.mirror_leech_utils.download_utils.nzb_downloader import add_nzb
 from ..helper.mirror_leech_utils.download_utils.rclone_download import (
     add_rclone_download,
 )
@@ -46,10 +39,7 @@ class Mirror(TaskListener):
         self,
         client,
         message,
-        is_qbit=False,
         is_leech=False,
-        is_jd=False,
-        is_nzb=False,
         same_dir=None,
         bulk=None,
         multi_tag=None,
@@ -66,10 +56,7 @@ class Mirror(TaskListener):
         self.same_dir = same_dir
         self.bulk = bulk
         super().__init__()
-        self.is_qbit = is_qbit
         self.is_leech = is_leech
-        self.is_jd = is_jd
-        self.is_nzb = is_nzb
 
     async def new_event(self):
         text = self.message.text.split("\n")
@@ -240,10 +227,7 @@ class Mirror(TaskListener):
             await Mirror(
                 self.client,
                 nextmsg,
-                self.is_qbit,
                 self.is_leech,
-                self.is_jd,
-                self.is_nzb,
                 self.same_dir,
                 self.bulk,
                 self.multi_tag,
@@ -283,7 +267,6 @@ class Mirror(TaskListener):
             and reply_to is None
             or file_ is None
             and not is_url(self.link)
-            and not is_magnet(self.link)
             and not await aiopath.exists(self.link)
             and not is_rclone_path(self.link)
             and not is_gdrive_id(self.link)
@@ -306,13 +289,8 @@ class Mirror(TaskListener):
             return
 
         if (
-            not self.is_jd
-            and not self.is_nzb
-            and not self.is_qbit
-            and not is_magnet(self.link)
-            and not is_rclone_path(self.link)
+            not is_rclone_path(self.link)
             and not is_gdrive_link(self.link)
-            and not self.link.endswith(".torrent")
             and file_ is None
             and not is_gdrive_id(self.link)
         ):
@@ -343,58 +321,15 @@ class Mirror(TaskListener):
             )
         elif isinstance(self.link, dict):
             await add_direct_download(self, path)
-        elif self.is_jd:
-            await add_jd_download(self, path)
-        elif self.is_qbit:
-            await add_qb_torrent(self, path, ratio, seed_time)
-        elif self.is_nzb:
-            await add_nzb(self, path)
         elif is_rclone_path(self.link):
             await add_rclone_download(self, f"{path}/")
         elif is_gdrive_link(self.link) or is_gdrive_id(self.link):
             await add_gd_download(self, path)
-        else:
-            ussr = args["-au"]
-            pssw = args["-ap"]
-            if ussr or pssw:
-                auth = f"{ussr}:{pssw}"
-                headers.extend(
-                    [f"authorization: Basic {b64encode(auth.encode()).decode('ascii')}"]
-                )
-            await add_aria2_download(self, path, headers, ratio, seed_time)
 
 
 async def mirror(client, message):
     bot_loop.create_task(Mirror(client, message).new_event())
 
 
-async def qb_mirror(client, message):
-    bot_loop.create_task(Mirror(client, message, is_qbit=True).new_event())
-
-
-async def jd_mirror(client, message):
-    bot_loop.create_task(Mirror(client, message, is_jd=True).new_event())
-
-
-async def nzb_mirror(client, message):
-    bot_loop.create_task(Mirror(client, message, is_nzb=True).new_event())
-
-
 async def leech(client, message):
     bot_loop.create_task(Mirror(client, message, is_leech=True).new_event())
-
-
-async def qb_leech(client, message):
-    bot_loop.create_task(
-        Mirror(client, message, is_qbit=True, is_leech=True).new_event()
-    )
-
-
-async def jd_leech(client, message):
-    bot_loop.create_task(Mirror(client, message, is_leech=True, is_jd=True).new_event())
-
-
-async def nzb_leech(client, message):
-    bot_loop.create_task(
-        Mirror(client, message, is_leech=True, is_nzb=True).new_event()
-    )

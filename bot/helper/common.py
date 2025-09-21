@@ -82,11 +82,7 @@ class TaskConfig:
         self.subsize = 0
         self.proceed_count = 0
         self.is_leech = False
-        self.is_qbit = False
-        self.is_nzb = False
-        self.is_jd = False
         self.is_clone = False
-        self.is_ytdlp = False
         self.equal_splits = False
         self.user_transmission = False
         self.hybrid_leech = False
@@ -195,15 +191,13 @@ class TaskConfig:
                         self.link = f"mtp:{self.link}"
                     await self.is_token_exists(self.link, "dl")
         elif self.link == "rcl":
-            if not self.is_ytdlp and not self.is_jd:
-                self.link = await RcloneList(self).get_rclone_path("rcd")
-                if not is_rclone_path(self.link):
-                    raise ValueError(self.link)
+            self.link = await RcloneList(self).get_rclone_path("rcd")
+            if not is_rclone_path(self.link):
+                raise ValueError(self.link)
         elif self.link == "gdl":
-            if not self.is_ytdlp and not self.is_jd:
-                self.link = await GoogleDriveList(self).get_target_id("gdd")
-                if not is_gdrive_id(self.link):
-                    raise ValueError(self.link)
+            self.link = await GoogleDriveList(self).get_target_id("gdd")
+            if not is_gdrive_id(self.link):
+                raise ValueError(self.link)
 
         self.user_transmission = TgClient.IS_PREMIUM_USER and (
             self.user_dict.get("USER_TRANSMISSION")
@@ -541,10 +535,7 @@ class TaskConfig:
         await obj(
             self.client,
             nextmsg,
-            self.is_qbit,
             self.is_leech,
-            self.is_jd,
-            self.is_nzb,
             self.same_dir,
             self.bulk,
             self.multi_tag,
@@ -580,10 +571,7 @@ class TaskConfig:
             await obj(
                 self.client,
                 nextmsg,
-                self.is_qbit,
                 self.is_leech,
-                self.is_jd,
-                self.is_nzb,
                 self.same_dir,
                 self.bulk,
                 self.multi_tag,

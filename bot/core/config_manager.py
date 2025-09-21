@@ -22,15 +22,11 @@ class Config:
     INCOMPLETE_TASK_NOTIFIER = False
     INDEX_URL = ""
     IS_TEAM_DRIVE = False
-    JD_EMAIL = ""
-    JD_PASS = ""
     LEECH_DUMP_CHAT = ""
     LEECH_FILENAME_PREFIX = ""
     LEECH_SPLIT_SIZE = 2097152000
     MEDIA_GROUP = False
     HYBRID_LEECH = False
-    HYDRA_IP = ""
-    HYDRA_API_KEY = ""
     NAME_SUBSTITUTE = ""
     OWNER_ID = 0
     QUEUE_ALL = 0
@@ -47,7 +43,6 @@ class Config:
     RSS_SIZE_LIMIT = 0
     SEARCH_API_LINK = ""
     SEARCH_LIMIT = 0
-    SEARCH_PLUGINS = []
     STATUS_LIMIT = 4
     STATUS_UPDATE_INTERVAL = 15
     STOP_DUPLICATE = False
@@ -57,16 +52,13 @@ class Config:
     TELEGRAM_HASH = ""
     TG_PROXY = {}
     THUMBNAIL_LAYOUT = ""
-    TORRENT_TIMEOUT = 0
     UPLOAD_PATHS = {}
     UPSTREAM_REPO = ""
     UPSTREAM_BRANCH = "master"
-    USENET_SERVERS = []
     USER_SESSION_STRING = ""
     USER_TRANSMISSION = False
     USE_SERVICE_ACCOUNTS = False
     WEB_PINCODE = False
-    YT_DLP_OPTIONS = {}
 
     @classmethod
     def _convert(cls, key: str, value):
@@ -158,11 +150,6 @@ class Config:
         }:
             return converted_value.strip("/") if converted_value else ""
 
-        if attr == "USENET_SERVERS" and (
-            not converted_value or not converted_value[0].get("host")
-        ):
-            return None
-
         return converted_value
 
     @classmethod
@@ -226,9 +213,6 @@ class Config:
                 continue
 
             processed_value = cls._process_config_value(key, value)
-
-            if key == "USENET_SERVERS" and processed_value is None:
-                processed_value = []
 
             if processed_value is not None:
                 setattr(cls, key, processed_value)
