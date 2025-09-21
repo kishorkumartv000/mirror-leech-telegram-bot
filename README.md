@@ -10,38 +10,6 @@ programming in Python.
   <summary><h1>Features</h1></summary>
 
 <details>
-  <summary><h5>QBittorrent</h5></summary>
-
-- External access to webui, so you can remove files or edit settings. Then you can sync settings in database with sync button in bsetting
-- Select files from a Torrent before and during download using mltb file selector (Requires Base URL) (task option)
-- Seed torrents to a specific ratio and time (task option)
-- Edit Global Options while the bot is running from bot settings (global option)
-
-</details>
-
-<details>
-  <summary><h5>Aria2c</h5></summary>
-
-- Select files from a Torrent before and during download (Requires Base URL) (task option)
-- Seed torrents to a specific ratio and time (task option)
-- Netrc support (global option)
-- Direct link authentication for a specific link while using the bot (it will work even if only the username or password
-  is provided) (task option)
-- Edit Global Options while the bot is running from bot settings (global option)
-
-</details>
-
-<details>
-  <summary><h5>Sabnzbd</h5></summary>
-
-- External access to web interface, so you can remove files or edit settings. Then you can sync settings in database with sync button in bsetting
-- Remove files from job before and during download using mltb file selector (Requires Base URL) (task option)
-- Edit Global Options while the bot is running from bot settings (global option)
-- Servers menu to edit/add/remove usenet servers
-
-</details>
-
-<details>
   <summary><h5>TG Upload/Download</h5></summary>
 
 - Split size (global, user, and task option)
@@ -105,36 +73,12 @@ programming in Python.
 </details>
 
 <details>
-  <summary><h5>Yt-dlp</h5></summary>
-
-- Yt-dlp quality buttons (task option)
-- Ability to use a specific yt-dlp option (global, user, and task option)
-- Netrc support (global option)
-- Cookies support (global option)
-- Embed the original thumbnail and add it for leech
-- All supported audio formats
-
-</details>
-
-<details>
-  <summary><h5>JDownloader</h5></summary>
-
-- Synchronize Settings (global option)
-- Waiting to select (enable/disable files or change variants) before download start
-- DLC file support
-- All settings can be edited from the remote access to your JDownloader with Web Interface, Android App, iPhone App or
-  Browser Extensions
-
-</details>
-
-<details>
   <summary><h5>Mongo Database</h5></summary>
 
 - Store bot settings
 - Store user settings including thumbnails and all private files
 - Store RSS data
 - Store incompleted task messages
-- Store JDownloader settings
 - Store config.py file on first build and incase any change occured to it, then next build it will define variables
   from config.py instead of database
 
@@ -144,7 +88,6 @@ programming in Python.
   <summary><h5>Torrents Search</h5></summary>
 
 - Search on torrents with Torrent Search API
-- Search on torrents with variable plugins using qBittorrent search engine
 
 </details>
 
@@ -206,7 +149,6 @@ programming in Python.
 > account), filelions.com, streamwish.com, send.cm (file/folders), solidfiles.com, linkbox.to (file/folders),
 > shrdsk.me (
 > sharedisk.io), akmfiles.com, wetransfer.com, pcloud.link, gofile.io (file/folders), easyupload.io, mdisk.me (with
-> ytdl),
 > tmpsend.com, qiwi.gg, berkasdrive.com, mp4upload.com, terabox.com (videos only file/folders).
 
 </details>
@@ -304,10 +246,6 @@ from [Filelion](https://vidhide.com/?op=my_account).
 - `STREAMWISH_API` (`Str`): Streamwish api key to mirror Streamwish links. Get it
 from [Streamwish](https://streamwish.com/?op=my_account).
 
-- `YT_DLP_OPTIONS` (`Dict`): Dict of yt-dlp options. Check all possible
-options [HERE](https://github.com/yt-dlp/yt-dlp/blob/master/yt_dlp/YoutubeDL.py#L184) or use this [script](https://t.me/mltb_official_channel/177) to convert cli arguments to api options. Format: {key: value, key: value, key: value}.
-  - Example: {"format": "bv*+mergeall[vcodec=none]", "nocheckcertificate": True, "playliststart": 10, "fragment_retries": float("inf"), "matchtitle": "S13", "writesubtitles": True, "live_from_start": True, "postprocessor_args": {"ffmpeg": ["-threads", "4"]}, "wait_for_video": (5, 100), "download_ranges": [{"start_time": 0, "end_time": 10}]}
-
 - `USE_SERVICE_ACCOUNTS` (`Bool`): Whether to use Service Accounts or not, with google-api-python-client. For this to work
 see [Using Service Accounts](https://github.com/anasty17/mirror-leech-telegram-bot#generate-service-accounts-what-is-service-account) section below. Default is `False`.
 
@@ -388,36 +326,7 @@ see [Using Service Accounts](https://github.com/anasty17/mirror-leech-telegram-b
 
 - `THUMBNAIL_LAYOUT` (`Str`): Thumbnail layout (widthxheight, 2x2, 3x3, 2x4, 4x4, ...) of how many photo arranged for the thumbnail.
 
-**7. qBittorrent/Aria2c/Sabnzbd**
-
-- `TORRENT_TIMEOUT` (`Int`): Timeout of dead torrents downloading with qBittorrent and Aria2c in seconds.
-
-- `BASE_URL` (`Str`): Valid BASE URL where the bot is deployed to use torrent/nzb web files selection. Format of URL should be `http://myip`, where `myip` is the IP/Domain(public) of your bot or if you have chosen port other than `80` so write it in this format `http://myip:port` (`http` and not `https`).
-
-- `BASE_URL_PORT` (`Int`): Which is the **BASE_URL** Port. Default is `80`.
-
-- `WEB_PINCODE` (`Bool`): Whether to ask for pincode before selecting files from torrent in web or not. Default is `False`.
-    - **Qbittorrent NOTE**: If your facing ram issues then set limit for `MaxConnections`, decrease `AsyncIOThreadsCount`, set limit of `DiskWriteCacheSize` to `32` and decrease `MemoryWorkingSetLimit` from qbittorrent.conf or bsetting command.
-    - Open port 8090 in your vps to access webui from any device. username: mltb, password: mltbmltb
-
-**8. JDownloader**
-
-- `JD_EMAIL` (`Str`): jdownloader email sign up on [JDownloader](https://my.jdownloader.org/).
-
-- `JD_PASS` (`Str`): jdownloader password.
-  - **JDownloader Config**: You can use your config from local machine in bot by *zipping* cfg folder (cfg.zip) and add it in repo folder.
-
-**9. Sabnzbd**
-
-- `USENET_SERVERS` (`List`): list of dictionaries, you can add as much as you want and there is a button for servers in sabnzbd settings to edit current servers and add new servers.
-
-  ***[{'name': 'main', 'host': '', 'port': 563, 'timeout': 60, 'username': '', 'password': '', 'connections': 8, 'ssl': 1, 'ssl_verify': 2, 'ssl_ciphers': '', 'enable': 1, 'required': 0, 'optional': 0, 'retention': 0, 'send_group': 0, 'priority': 0}]***
-
-  - [READ THIS FOR MORE INFORMATION](https://sabnzbd.org/wiki/configuration/4.2/servers)
-
-  - Open port 8070 in your vps to access full web interface from any device. Use it like http://ip:8070/sabnzbd/. username: mltb, password: mltbmltb
-
-**10. RSS**
+**7. RSS**
 
 - `RSS_DELAY` (`Int`): Time in seconds for rss refresh interval. Recommended `600` second at least. Default is `600` in sec.
 
@@ -442,14 +351,6 @@ see [Using Service Accounts](https://github.com/anasty17/mirror-leech-telegram-b
   TorrentFunk, Glodls, TorrentProject and YourBittorrent
 
 - `SEARCH_LIMIT` (`Int`): Search limit for search api, limit for each site and not overall result limit. Default is zero (Default api limit for each site).
-
-- `SEARCH_PLUGINS` (`List`): List of qBittorrent search plugins (github raw links). I have added some plugins, you can remove/add plugins as you want. Main Source: [qBittorrent Search Plugins (Official/Unofficial)](https://github.com/qbittorrent/search-plugins).
-
-**13. NZB Search**
-
-- `HYDRA_IP` (`Str`): IP address of [nzbhydra2](https://github.com/theotherp/nzbhydra2).
-
-- `HYDRA_API_KEY` (`Str`): API key from [nzbhydra2](https://github.com/theotherp/nzbhydra2).
 
 ------
 
@@ -572,11 +473,9 @@ sudo iptables-save | sudo tee /etc/iptables/rules.v4
 sudo ip6tables-save | sudo tee /etc/iptables/rules.v6
 ```
 
-2. Set `BASE_URL_PORT` and `RCLONE_SERVE_PORT` variables to any port you want to use. Default is `80` and `8080`
-   respectively.
+- Set `RCLONE_SERVE_PORT` variable to any port you want to use. Default is `8080`.
 
-3. Check the number of processing units of your machine with `nproc` cmd and times it by 4, then
-   edit `AsyncIOThreadsCount` in qBittorrent.conf or while bot working from bsetting->qbittorrent settings.
+3. Check the number of processing units of your machine with `nproc` cmd.
 
 ------
 
@@ -591,15 +490,7 @@ sudo ip6tables-save | sudo tee /etc/iptables/rules.v6
 
 ```
 mirror - or /m Mirror
-qbmirror - or /qm Mirror torrent using qBittorrent
-jdmirror - or /jm Mirror using jdownloader
-nzbmirror - or /nm Mirror using sabnzbd
-ytdl - or /y Mirror yt-dlp supported links
 leech - or /l Upload to telegram
-qbleech - or /ql Leech torrent using qBittorrent
-jdleech - or /jl Leech using jdownloader
-nzbleech - or /nl Leech using sabnzbd
-ytdlleech - or /yl Leech yt-dlp supported links
 clone - Copy file/folder to Drive
 count - Count file/folder from GDrive
 usetting - or /us User settings
@@ -712,30 +603,6 @@ python3 generate_drive_token.py
 
 ------
 
-</details>
-
-<details>
-  <summary><h5>Bittorrent Seed</h5></summary>
-
-- Using `-d` argument alone will lead to use global options for aria2c or qbittorrent.
-
-<details>
-  <summary><h3>QBittorrent</h3></summary>
-
-- Global options: `GlobalMaxRatio` and `GlobalMaxSeedingMinutes` in qbittorrent.conf, `-1` means no limit, but you can
-  cancel manually.
-    - **NOTE**: Don't change `MaxRatioAction`.
-
-</details>
-
-<details>
-  <summary><h3>Aria2c</h3></summary>
-
-- Global options: `--seed-ratio` (0 means no limit) and `--seed-time` (0 means no seed) in aria.sh.
-
-------
-
-</details>
 </details>
 
 <details>
@@ -903,36 +770,6 @@ TD2 0AO1JDB1t3i5jUk9PVA https://example.dev
 
 </details>
 
-<details>
-  <summary><h5>Yt-dlp and Aria2c Authentication Using .netrc File</h5></summary>
-
-For using your premium accounts in yt-dlp or for protected Index Links, create .netrc file according to following
-format:
-
-**Note**: Create .netrc and not netrc, this file will be hidden, so view hidden files to edit it after creation.
-
-Format:
-
-```
-machine host login username password my_password
-```
-
-Using Aria2c you can also use built in feature from bot with or without username. Here example for index link without
-username.
-
-```
-machine example.workers.dev password index_password
-```
-Where host is the name of extractor (eg. instagram, Twitch). Multiple accounts of different hosts can be added each
-separated by a new line.
-
-**Yt-dlp**: 
-Authentication using [cookies.txt](https://github.com/yt-dlp/yt-dlp/wiki/Extractors#exporting-youtube-cookies) file. CREATE IT IN INCOGNITO TAB.
-
-
------
-
-</details>
 </details>
 
 
